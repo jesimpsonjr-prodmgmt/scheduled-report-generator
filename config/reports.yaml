@@ -1,0 +1,51 @@
+reports:
+  weekly_summary:
+    name: "Weekly Business Summary"
+    description: "Key metrics from the past week"
+    template: "weekly_summary.html"
+    data_sources:
+      - name: transactions
+        type: mock
+        dataset: transactions
+      - name: top_merchants
+        type: mock
+        dataset: top_merchants
+    output:
+      formats: [html, pdf]
+      filename: "weekly_summary_{date}"
+    email:
+      recipients: ["team@example.com"]
+      subject: "Weekly Summary - {date}"
+
+  daily_metrics:
+    name: "Daily Metrics Report"
+    description: "Yesterday's key performance indicators"
+    template: "daily_metrics.html"
+    data_sources:
+      - name: kpis
+        type: mock
+        dataset: kpis
+    output:
+      formats: [html]
+      filename: "daily_metrics_{date}"
+    email:
+      recipients: ["team@example.com"]
+      subject: "Daily Metrics - {date}"
+
+  executive_brief:
+    name: "Executive Brief"
+    description: "High-level summary for leadership"
+    template: "executive_brief.html"
+    data_sources:
+      - name: summary
+        type: mock
+        dataset: summary
+      - name: top_merchants
+        type: mock
+        dataset: top_merchants
+    output:
+      formats: [html, pdf]
+      filename: "exec_brief_{date}"
+    email:
+      recipients: ["leadership@example.com"]
+      subject: "Executive Brief - {date}"

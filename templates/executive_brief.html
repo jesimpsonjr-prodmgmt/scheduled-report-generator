@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Executive Brief - {{ report_date }}</title>
+    <style>
+        body { font-family: Georgia, 'Times New Roman', serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; color: #1a1a1a; line-height: 1.7; }
+        .header { border-bottom: 4px solid #1e40af; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: #1e3a8a; margin: 0; font-size: 28px; }
+        h2 { color: #1e3a8a; font-size: 18px; margin-top: 35px; }
+        .date { color: #6b7280; font-size: 13px; font-style: italic; }
+        .kpi-row { display: flex; gap: 20px; margin: 25px 0; flex-wrap: wrap; }
+        .kpi-box { flex: 1; min-width: 140px; border: 1px solid #dbeafe; border-radius: 6px; padding: 16px; text-align: center; background: #eff6ff; }
+        .kpi-num { font-size: 28px; font-weight: 700; color: #1e3a8a; font-family: -apple-system, sans-serif; }
+        .kpi-label { font-size: 12px; color: #6b7280; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-family: -apple-system, sans-serif; font-size: 14px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f0f4ff; font-weight: 600; color: #1e3a8a; }
+        .footer { margin-top: 50px; padding-top: 20px; border-top: 2px solid #e5e7eb; font-size: 11px; color: #9ca3af; font-family: -apple-system, sans-serif; }
+        .confidential { background: #fef3c7; border: 1px solid #fbbf24; padding: 8px 14px; border-radius: 4px; font-size: 12px; font-family: -apple-system, sans-serif; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="confidential">CONFIDENTIAL — For internal distribution only</div>
+        <h1>Executive Brief</h1>
+        <p class="date">Prepared {{ report_date }}</p>
+    </div>
+
+    <h2>Business Highlights</h2>
+    <div class="kpi-row">
+        {% if total_volume is defined %}
+        <div class="kpi-box">
+            <div class="kpi-num">${{ "{:,.0f}".format(total_volume / 1000) }}K</div>
+            <div class="kpi-label">Total Volume</div>
+        </div>
+        {% endif %}
+        {% if total_transactions is defined %}
+        <div class="kpi-box">
+            <div class="kpi-num">{{ "{:,}".format(total_transactions|int) }}</div>
+            <div class="kpi-label">Transactions</div>
+        </div>
+        {% endif %}
+        {% if auth_rate is defined %}
+        <div class="kpi-box">
+            <div class="kpi-num">{{ "{:.1f}".format(auth_rate) }}%</div>
+            <div class="kpi-label">Auth Rate</div>
+        </div>
+        {% endif %}
+        {% if active_merchants is defined %}
+        <div class="kpi-box">
+            <div class="kpi-num">{{ "{:,}".format(active_merchants|int) }}</div>
+            <div class="kpi-label">Active Merchants</div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if top_merchants %}
+    <h2>Top Merchants by Volume</h2>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Merchant</th><th>Volume</th></tr>
+        </thead>
+        <tbody>
+            {% for row in top_merchants[:5] %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ row.merchant_name }}</td>
+                <td>${{ "{:,.0f}".format(row.volume) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <div class="footer">
+        <p>Generated automatically on {{ generated_at }}. For questions, contact the analytics team.</p>
+    </div>
+</body>
+</html>
